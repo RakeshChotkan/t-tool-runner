@@ -1,9 +1,13 @@
 # Portainer-stack "t-tool-runners": twee ephemeral runners (parallel) voor RakeshChotkan/t-tool.
 # Zet GITHUB_TOKEN als omgevingsvariabele in Portainer (fine-grained token, alleen repo t-tool,
 # permissie Administration: read and write). Geen docker.sock: de tests hebben dat niet nodig.
+# De containers blijven draaien tussen de jobs (lus.sh); elke nacht rolt de stack
+# t-tool-onderhoud (onderhoud.yml) deze stack opnieuw uit met het nieuwste image.
 x-runner: &runner
   image: ghcr.io/rakeshchotkan/t-tool-runner:latest
   restart: always
+  # Tijd om de runner bij docker stop netjes af te melden (lus.sh).
+  stop_grace_period: 60s
   # Geen cpus-limiet: de Synology-kernel ondersteunt geen CPU CFS-scheduler.
   mem_limit: 6g
   environment: &env

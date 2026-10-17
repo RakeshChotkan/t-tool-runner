@@ -1,0 +1,17 @@
+# Portainer-stack "t-tool-onderhoud": rolt elke nacht de stack t-tool-runners opnieuw uit
+# (schone containers, nieuwste image), zie onderhoud.sh. Een aparte stack, zodat het
+# opnieuw uitrollen deze container niet meeneemt.
+# Zet PORTAINER_TOKEN als omgevingsvariabele in Portainer (een API-token).
+services:
+  onderhoud:
+    image: ghcr.io/rakeshchotkan/t-tool-runner:latest
+    container_name: t-tool-onderhoud
+    restart: always
+    entrypoint: ["/onderhoud.sh"]
+    command: []
+    environment:
+      PORTAINER_URL: https://portainer.chotkan.nl
+      PORTAINER_TOKEN: ${PORTAINER_TOKEN}
+      STACK: t-tool-runners
+      TIJD: "04:30"
+      TZ: Europe/Amsterdam
