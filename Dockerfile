@@ -16,7 +16,7 @@ RUN curl -fsSL https://micro.mamba.pm/api/micromamba/linux-64/latest \
  && micromamba clean -a -y
 
 # Container blijft draaien tussen de jobs (zie lus.sh); CMD blijft die van het basisimage.
-COPY lus.sh onderhoud.sh /
-RUN chmod +x /lus.sh /onderhoud.sh
+COPY lus.sh /
+RUN chmod +x /lus.sh
 ENTRYPOINT ["/lus.sh"]
 CMD ["./bin/Runner.Listener", "run", "--startuptype", "service"]

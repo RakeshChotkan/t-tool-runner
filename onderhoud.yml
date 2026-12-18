@@ -1,17 +1,38 @@
-# Portainer-stack "t-tool-onderhoud": rolt elke nacht de stack t-tool-runners opnieuw uit
-# (schone containers, nieuwste image), zie onderhoud.sh. Een aparte stack, zodat het
-# opnieuw uitrollen deze container niet meeneemt.
+# Portainer-stack "t-tool-onderhoud": rolt andere stacks op een vaste tijd opnieuw uit met het
+# nieuwste image, maar niet zolang er iets bezig is (zie onderhoud/onderhoud.sh). Een aparte
+# stack, zodat het opnieuw uitrollen deze containers niet meeneemt.
 # Zet PORTAINER_TOKEN als omgevingsvariabele in Portainer (een API-token).
 services:
+  # Elke nacht schone runners voor T-Tool (niet zolang er een job loopt).
   onderhoud:
-    image: ghcr.io/rakeshchotkan/t-tool-runner:latest
+    image: ghcr.io/rakeshchotkan/t-tool-onderhoud:latest
     container_name: t-tool-onderhoud
     restart: always
-    entrypoint: ["/onderhoud.sh"]
-    command: []
     environment:
       PORTAINER_URL: https://portainer.chotkan.nl
       PORTAINER_TOKEN: ${PORTAINER_TOKEN}
       STACK: t-tool-runners
       TIJD: "04:30"
       TZ: Europe/Amsterdam
+
+  # Elke maandag de code-server op het nieuwe image van zondagnacht (nieuwe codex, agy en
+  # code-server), alleen als er een nieuw image is en niemand bezig is (geen transcript van
+  # Claude Code of Codex gewijzigd in de laatste 10 minuten); tot 3 uur lang opnieuw kijken.
+  onderhoud-code-server:
+    image: ghcr.io/rakeshchotkan/t-tool-onderhoud:latest
+    container_name: code-server-onderhoud
+    restart: always
+    environment:
+      PORTAINER_URL: https://portainer.chotkan.nl
+      PORTAINER_TOKEN: ${PORTAINER_TOKEN}
+      STACK: code-server
+      TIJD: "05:00"
+      DAGEN: "1"
+      BEZIG: claude
+      ALLEEN_NIEUW: "1"
+      POGINGEN: "19"
+      TZ: Europe/Amsterdam
+    volumes:
+      # alleen de transcripten van de code-server, alleen lezen
+      - /volume1/docker/code/.claude/projects:/claude-projects:ro
+      - /volume1/docker/code/.codex/sessions:/codex-sessions:ro
