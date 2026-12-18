@@ -18,11 +18,10 @@ de stack `t-tool-runners` opnieuw uit met het nieuwste image, maar niet zolang e
 De stack heet sinds 18-12-2026 `nas-onderhoud` (eerder `t-tool-onderhoud`): hij vernieuwt niet alleen de
 runners van T-Tool maar ook de gedeelde code-server, waarin ook andere projecten draaien.
 
-Omzetten op de NAS (eenmalig, in Portainer; een stack kan daar niet hernoemd worden): noteer de waarde van
-`PORTAINER_TOKEN` van de oude stack `t-tool-onderhoud`, **verwijder eerst de oude stack** (anders botst de
-containernaam `code-server-onderhoud` en draait het onderhoud dubbel), maak daarna een nieuwe stack `nas-onderhoud`
-met de inhoud van `onderhoud.yml` en dezelfde `PORTAINER_TOKEN`. Tot dat gedaan is blijft de oude stack gewoon
-werken: de workflow bouwt het image nog onder beide namen.
+De stack op de NAS is op 18-12-2026 omgezet: de oude stack `t-tool-onderhoud` is verwijderd en `nas-onderhoud` is
+aangemaakt met dezelfde `PORTAINER_TOKEN` (containers `runners-onderhoud` en `code-server-onderhoud`). Een stack kan in
+Portainer niet hernoemd worden; bij een volgende naamswijziging dus weer eerst de oude verwijderen, anders botst de
+containernaam en draait het onderhoud dubbel. De workflow bouwt het image nog onder beide namen; de oude naam mag weg.
 
 Eigen klein image `ghcr.io/rakeshchotkan/nas-onderhoud:latest` (Alpine met bash, curl en
 jq; `onderhoud/`), los van het runner-image en door dezelfde workflow gebouwd. Elke dienst
