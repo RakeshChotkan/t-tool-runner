@@ -1,12 +1,13 @@
-# Portainer-stack "t-tool-onderhoud": rolt andere stacks op een vaste tijd opnieuw uit met het
+# Portainer-stack "nas-onderhoud" (tot 18-12-2026 "t-tool-onderhoud"; neutrale naam, want hij
+# vernieuwt ook de gedeelde code-server): rolt andere stacks op een vaste tijd opnieuw uit met het
 # nieuwste image, maar niet zolang er iets bezig is (zie onderhoud/onderhoud.sh). Een aparte
 # stack, zodat het opnieuw uitrollen deze containers niet meeneemt.
 # Zet PORTAINER_TOKEN als omgevingsvariabele in Portainer (een API-token).
 services:
   # Elke nacht schone runners voor T-Tool (niet zolang er een job loopt).
   onderhoud:
-    image: ghcr.io/rakeshchotkan/t-tool-onderhoud:latest
-    container_name: t-tool-onderhoud
+    image: ghcr.io/rakeshchotkan/nas-onderhoud:latest
+    container_name: runners-onderhoud
     restart: always
     environment:
       PORTAINER_URL: https://portainer.chotkan.nl
@@ -19,7 +20,7 @@ services:
   # code-server), alleen als er een nieuw image is en niemand bezig is (geen transcript van
   # Claude Code of Codex gewijzigd in de laatste 10 minuten); tot 3 uur lang opnieuw kijken.
   onderhoud-code-server:
-    image: ghcr.io/rakeshchotkan/t-tool-onderhoud:latest
+    image: ghcr.io/rakeshchotkan/nas-onderhoud:latest
     container_name: code-server-onderhoud
     restart: always
     environment:

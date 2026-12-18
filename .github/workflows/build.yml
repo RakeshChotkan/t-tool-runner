@@ -30,7 +30,8 @@ jobs:
           platforms: linux/amd64
           tags: ghcr.io/rakeshchotkan/t-tool-runner:latest
 
-  # Klein image voor de stack t-tool-onderhoud (onderhoud/), los van het runner-image
+  # Klein image voor de stack nas-onderhoud (onderhoud/), los van het runner-image. De oude naam
+  # t-tool-onderhoud wordt nog meegebouwd tot de stack op de NAS is omgezet; daarna mag die regel weg.
   onderhoud:
     runs-on: ubuntu-24.04
     steps:
@@ -47,4 +48,6 @@ jobs:
           pull: true
           push: true
           platforms: linux/amd64
-          tags: ghcr.io/rakeshchotkan/t-tool-onderhoud:latest
+          tags: |
+            ghcr.io/rakeshchotkan/nas-onderhoud:latest
+            ghcr.io/rakeshchotkan/t-tool-onderhoud:latest

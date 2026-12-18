@@ -1,4 +1,4 @@
-# Klein image voor de stack t-tool-onderhoud: alleen onderhoud.sh met bash, curl en jq
+# Klein image voor de stack nas-onderhoud: alleen onderhoud.sh met bash, curl en jq
 # (coreutils voor 'date -d', findutils voor 'find -mmin'). Los van het runner-image.
 FROM alpine:3
 LABEL org.opencontainers.image.source=https://github.com/RakeshChotkan/t-tool-runner

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Rolt een Portainer-stack opnieuw uit met het nieuwste image (nieuwe containers), op een
-# vaste tijd, maar niet zolang er iets bezig is. Draait als eigen stack "t-tool-onderhoud"
+# vaste tijd, maar niet zolang er iets bezig is. Draait als eigen stack "nas-onderhoud"
 # (onderhoud.yml), zodat het zichzelf niet meeneemt; één dienst per stack die vernieuwd wordt.
 #
 # Nodig: PORTAINER_URL, PORTAINER_TOKEN. Optioneel:
